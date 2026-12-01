@@ -95,6 +95,8 @@ async def invoke(run, checkout, mode, context, timeout):
         "sandbox_workspace_write.exclude_slash_tmp=true",
         "-c",
         "sandbox_workspace_write.exclude_tmpdir_env_var=true",
+        "-c",
+        'model_reasoning_effort="high"',
         "-",
     ]
     proc = await asyncio.create_subprocess_exec(
