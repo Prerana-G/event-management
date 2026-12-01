@@ -1,0 +1,38 @@
+{
+  "workspaces": [],
+  "repositories": [],
+  "worker_timeout": 600,
+  "check_timeout": 180,
+  "browser_channel": "",
+  "trackers": {
+    "jira": {
+      "base_url": "https://YOUR-SITE.atlassian.net",
+      "email_env": "JIRA_EMAIL",
+      "token_env": "JIRA_TOKEN",
+      "fields": {
+        "steps": "customfield_REPLACE",
+        "expected": "customfield_REPLACE",
+        "actual": "customfield_REPLACE"
+      }
+    },
+    "sharepoint": {
+      "site_id": "YOUR-SITE-ID",
+      "list_id": "YOUR-LIST-ID",
+      "token_env": "GRAPH_TOKEN",
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "steps": "ReproductionSteps",
+        "expected": "ExpectedBehavior",
+        "actual": "ActualBehavior",
+        "version": "AffectedVersion",
+        "stack": "StackTrace"
+      }
+    },
+    "bugzilla": {
+      "base_url": "https://bugs.example.org",
+      "token_env": "BUGZILLA_API_KEY",
+      "fields": {}
+    }
+  }
+}
