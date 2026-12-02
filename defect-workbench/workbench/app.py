@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .register import RegisterError, SignInRequired, browser_register_enabled, read_register
-from .mock_profile import MOCK, TAG
+from .mock_profile import MOCK, REVISION, TAG
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = dict(application="Service Request Console", environment="Local",
@@ -40,8 +40,9 @@ def check_target(profile):
                                        stderr=subprocess.DEVNULL, text=True).strip()
 
     try:
-        tag = cmd("git", "rev-parse", "--verify", profile["tag"] + "^{commit}")
-        if cmd("git", "rev-parse", "HEAD") != tag or cmd("git", "status", "--porcelain"):
+        tag = cmd("git", "rev-parse", "--verify", "refs/tags/" + profile["tag"] + "^{commit}")
+        if (tag != REVISION or cmd("git", "rev-parse", "--show-toplevel") != str(profile["repo"])
+                or cmd("git", "rev-parse", "HEAD") != tag or cmd("git", "status", "--porcelain")):
             raise PreflightError("The mock checkout must be clean and at " + profile["tag"] +
                                  ". No files or branches have been changed.")
         if sys.platform == "darwin":
