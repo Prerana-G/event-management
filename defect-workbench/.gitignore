@@ -1,0 +1,8 @@
+.venv/
+.runs/
+.local/
+.aid/
+.env
+__pycache__/
+.playwright-cli/
+.DS_Store

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+.playwright-cli/
+output/
+/.aid/
+.DS_Store

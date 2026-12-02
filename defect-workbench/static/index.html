@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Defect Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Defect Workbench</div>
+      <span class="workspace">Engineering workspace</span>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <p class="eyebrow"><span class="line"></span> AGENTIC BUG RESOLUTION</p>
+      <h1>Investigation desk</h1>
+      <p>Reproduce a reported defect, then prepare and verify a fix for engineer review.</p>
+    </header>
+    <section class="register panel" aria-labelledby="register-title" aria-busy="true" id="register">
+      <div class="panel-title">
+        <h2 id="register-title">Defect register</h2>
+        <button id="reload" type="button" class="link-button"><span aria-hidden="true">↻</span> Reload register</button>
+      </div>
+      <div id="register-picker">
+        <label for="defects">Select defect</label>
+        <select id="defects" disabled><option>Loading defects…</option></select>
+        <p class="source" id="source" role="status">Reading the configured register…</p>
+      </div>
+      <div class="sharepoint-panel" id="sharepoint-panel" hidden>
+        <div role="status">
+          <h3 class="section-label" id="sharepoint-title" tabindex="-1"></h3>
+          <p class="source" id="sharepoint-note"></p>
+        </div>
+        <button type="button" id="sharepoint-signin" class="primary" aria-describedby="sharepoint-note">Sign in to SharePoint</button>
+      </div>
+      <div class="notice" id="source-error" role="alert" hidden>
+        <p id="source-error-text"></p>
+      </div>
+    </section>
+    <div class="desk">
+      <section class="panel detail" aria-labelledby="detail-title">
+        <div class="panel-title"><h2 id="detail-title">Defect brief</h2><span class="badge" id="defect-id" hidden></span></div>
+        <div id="brief-empty" class="empty"><p>No defect selected.</p><span>Details from the register will appear here.</span></div>
+        <div id="brief" hidden>
+          <h3 id="defect-title"></h3>
+          <dl class="meta"><div><dt>Application</dt><dd id="application"></dd></div><div><dt>Environment</dt><dd id="environment"></dd></div></dl>
+          <h4>Steps to reproduce</h4><div id="steps" class="report-text"></div>
+          <div class="outcomes">
+            <div><h4>Expected result</h4><p id="expected" class="report-text"></p></div>
+            <div><h4>Reported result</h4><p id="actual" class="report-text"></p></div>
+          </div>
+        </div>
+        <footer class="action-area">
+          <div class="actions">
+            <button type="button" id="prepare-fix" class="primary" hidden>Prepare and verify fix</button>
+            <button type="button" id="investigate" class="primary" aria-describedby="model-disclosure" disabled><span aria-hidden="true">▷</span> <span id="action-label">Investigate defect</span></button>
+          </div>
+          <p class="source" id="model-disclosure">Investigate sends this report and screenshots of the local app to your work model. Preparing a fix also shares the app source. Only run reports approved for that workspace.</p>
+          <p id="action-error" class="notice" role="alert" hidden></p>
+        </footer>
+      </section>
+      <section class="panel run" aria-labelledby="run-title">
+        <div class="panel-title"><h2 id="run-title">Investigation</h2><span id="run-status" class="badge status" role="status">Not started</span></div>
+        <div id="run-empty" class="empty run-empty"><span class="timeline-icon" aria-hidden="true"><i></i><i></i><i></i></span><p>Waiting for an investigation</p><span>Start the selected scenario to see activity and evidence.</span></div>
+        <div id="run-content" hidden>
+          <h4>Run activity</h4><ol class="events" id="events"></ol>
+          <p id="events-empty" class="muted">Waiting for the first update…</p>
+          <aside id="observation-box" class="observation" hidden><h4>Agent observation</h4><p id="observation" class="report-text"></p></aside>
+          <aside id="suggestion-box" class="observation" hidden><h4>Design suggestion</h4><p id="design-suggestion" class="report-text"></p></aside>
+          <a id="evidence" class="evidence" target="_blank" rel="noopener noreferrer" hidden><img id="screenshot" alt="Screenshot captured during this investigation"><span>Open screenshot <b aria-hidden="true">↗</b><span class="sr-only"> in a new tab</span></span></a>
+        </div>
+        <p id="connection" class="notice" role="status" hidden></p>
+      </section>
+    </div>
+    <section class="panel repair" aria-labelledby="repair-title" id="repair" hidden>
+      <div class="panel-title">
+        <h2 id="repair-title" tabindex="-1">Fix and verification</h2>
+        <span id="repair-status" class="badge status" role="status"></span>
+      </div>
+      <div class="repair-body">
+        <div>
+          <h3 class="section-label">Repair activity</h3>
+          <ol class="events" id="repair-events"></ol>
+          <div class="observation" id="repair-observation-box" hidden><h4>Agent observation</h4><p class="report-text" id="repair-observation"></p></div>
+          <button type="button" id="retry-fix" class="primary" hidden>Retry fix verification</button>
+          <p id="repair-error" class="notice" role="alert" hidden></p>
+        </div>
+        <div id="review" hidden>
+          <div id="cause-details"><h3 class="section-label">Root cause</h3><p id="repair-cause" class="report-text"></p><p id="repair-location" class="code-location" hidden></p></div>
+          <div id="test-details"><h3 class="section-label">Test evidence</h3><dl class="test-evidence" id="test-evidence"></dl></div>
+          <a id="patch" class="patch-link" target="_blank" rel="noopener noreferrer" hidden><span id="patch-label">View proposed diff</span> <span aria-hidden="true">↗</span><span class="sr-only"> in a new tab</span></a>
+          <p id="checkout" class="source" hidden>Verification copy: <code id="checkout-path"></code></p>
+          <section class="apply-panel" id="apply-panel" aria-labelledby="apply-title" hidden>
+            <h3 class="section-label" id="apply-title">Apply to a local branch</h3>
+            <div id="branch-picker" hidden>
+              <label for="apply-branch">Target branch</label>
+              <select id="apply-branch" aria-describedby="apply-hint apply-warning"></select>
+            </div>
+            <dl id="apply-target" hidden>
+              <div><dt>Checkout</dt><dd><code id="apply-repo"></code></dd></div>
+              <div id="receipt-branch" hidden><dt>Branch</dt><dd><code id="applied-branch"></code></dd></div>
+            </dl>
+            <p class="source" id="apply-hint" role="status"></p>
+            <p class="notice" id="apply-warning" role="status" hidden></p>
+            <div class="actions">
+              <button type="button" id="apply-changes" class="primary" aria-describedby="apply-target apply-hint apply-warning" disabled>Apply changes</button>
+              <button type="button" id="refresh-target" class="link-button" hidden>Refresh branches</button>
+            </div>
+            <p id="apply-error" class="notice" role="alert" hidden></p>
+          </section>
+        </div>
+      </div>
+      <div class="replay" id="replay" hidden>
+        <h3 class="section-label">Same scenario, before and after</h3>
+        <div class="replay-pair">
+          <article><h4>Before the fix</h4><p id="before-result"></p><a id="before-evidence" class="evidence" target="_blank" rel="noopener noreferrer" hidden><img id="before-image" alt="The reported scenario on the unchanged application"><span>Open baseline screenshot <b aria-hidden="true">↗</b><span class="sr-only"> in a new tab</span></span></a></article>
+          <article><h4>After the fix</h4><p id="after-result"></p><a id="after-evidence" class="evidence" target="_blank" rel="noopener noreferrer" hidden><img id="after-image" alt="The same scenario on the proposed fix"><span>Open verified screenshot <b aria-hidden="true">↗</b><span class="sr-only"> in a new tab</span></span></a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Per-developer configuration, accounts and generated evidence
+.aid/
+.local/
+.runs/
+.env
+.env.*
+*.xlsx
+*.sqlite*
+.DS_Store
+.venv/
+__pycache__/
+node_modules/
+dist/
+.playwright-cli/
